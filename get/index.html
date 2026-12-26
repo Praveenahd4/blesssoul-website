@@ -48,6 +48,9 @@
             var PLAY_STORE = "https://play.google.com/store/apps/details?id=praveenahd.blesssoul";
 
             var src = new URLSearchParams(location.search).get("src") || "share";
+            // From one of our emails: note that its button was tapped. "e" is that email's random id.
+            var email = new URLSearchParams(location.search).get("e");
+            if (email && navigator.sendBeacon) navigator.sendBeacon("https://xykiguryflrumebgwzef.supabase.co/functions/v1/email-tap", email);
             var ua = navigator.userAgent || "";
             // iPadOS reports itself as a Mac — tell it apart by touch.
             var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
